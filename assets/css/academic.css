@@ -1,31 +1,31 @@
-/* Site-wide presentation, faithfully adapted from Pavlo Bazilinskyy's theme.
+/* Shared academic layout with an Allan Lab-inspired light palette.
    The existing Jekyll content and bibliography remain the source of truth. */
 :root {
   --site-font-family: "Source Sans Pro", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
   --site-body-font-size: 16px;
   --site-frame-width: 1000px;
-  --global-bg-color: #e8edf1;
-  --global-text-color: #14171a;
-  --global-text-color-light: #546e7a;
-  --global-theme-color: #1a6aaa;
-  --global-hover-color: #124e7c;
-  --global-divider-color: #b8c8d4;
-  --global-code-bg-color: #d4dde5;
-  --panel-bg: #dde4ea;
-  --heading-color: #14171a;
-  --nav-bg: #14171a;
-  --nav-text: #f5f8fa;
-  --nav-border: #91a5b4;
-  --nav-hover: #80bce3;
-  --footer-bg: #dde4ea;
-  --footer-text: #546e7a;
-  --selected-paper-bg: #d2dde5;
+  --global-bg-color: #fff;
+  --global-text-color: #555;
+  --global-text-color-light: #666;
+  --global-theme-color: #002fa7;
+  --global-hover-color: #002fa7;
+  --global-divider-color: #e7e7e7;
+  --global-code-bg-color: #f5f5f5;
+  --panel-bg: #fafafa;
+  --heading-color: #333;
+  --nav-bg: #f8f8f8;
+  --nav-text: #666;
+  --nav-border: #e7e7e7;
+  --nav-hover: #333;
+  --footer-bg: #fff;
+  --footer-text: #666;
+  --selected-paper-bg: #eef7fa;
   --tag-method: #714071;
   --tag-topic: #006c62;
   --tag-domain: #295f88;
   --tag-type: #875000;
-  --chart-color: #789cac;
-  --toggle-border: #54616a;
+  --chart-color: var(--global-theme-color);
+  --toggle-border: #ccc;
 }
 html[data-theme="dark"] {
   --global-bg-color: #15202b;
@@ -38,7 +38,9 @@ html[data-theme="dark"] {
   --panel-bg: #1e2b38;
   --heading-color: #f5f8fa;
   --nav-bg: #192734;
+  --nav-text: #f5f8fa;
   --nav-border: #2e3f4d;
+  --nav-hover: #80bce3;
   --footer-bg: #192734;
   --footer-text: #a8b9c6;
   --selected-paper-bg: #263746;
@@ -47,6 +49,7 @@ html[data-theme="dark"] {
   --tag-domain: #9bc1df;
   --tag-type: #ffb74d;
   --chart-color: #4b7892;
+  --toggle-border: #54616a;
 }
 html {
   font-size: 16px;
@@ -225,7 +228,7 @@ blockquote {
   align-items: center;
   flex-shrink: 0;
   padding: 0 5px;
-  color: var(--nav-text);
+  color: var(--heading-color);
   font-size: 20px;
   line-height: 22px;
   font-weight: 400;
@@ -431,7 +434,7 @@ html[data-theme="dark"] #label-light {
   margin: 0 0 4px;
   font-size: 16px;
   line-height: 1.35;
-  font-weight: 700;
+  font-weight: 400;
 }
 .publication-title a {
   color: var(--global-theme-color);
@@ -464,7 +467,7 @@ html[data-theme="dark"] #label-light {
 .pub-tag {
   display: inline-block;
   border-radius: 2px;
-  background: rgba(120, 140, 160, 0.12);
+  background: var(--global-code-bg-color);
   padding: 1px 4px;
   font-size: 11px;
   line-height: 1.4;
@@ -802,7 +805,7 @@ td {
     margin: 8px 0 8px auto;
     width: 44px;
     min-height: 34px;
-    border: 1px solid #667580;
+    border: 1px solid var(--toggle-border);
     border-radius: 4px;
     background: transparent;
   }

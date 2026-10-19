@@ -3,18 +3,18 @@ body.research-agenda-page {
   background: var(--global-bg-color);
 }
 .research-agenda {
-  --agenda-surface: #f7fafc;
-  --agenda-framework: linear-gradient(120deg, #f1f6fa, #e1eaf1);
-  --agenda-blue: #28628c;
+  --agenda-surface: var(--panel-bg);
+  --agenda-framework: linear-gradient(120deg, #fafafa, #f2f2f2);
+  --agenda-blue: var(--global-theme-color);
   --agenda-teal: #256d65;
   --agenda-violet: #6a5693;
   --agenda-rust: #98533f;
   --agenda-amber: #866322;
-  --agenda-orbit: #6f94ac;
-  --agenda-orbit-track: #cfdee7;
-  --agenda-status-bg: #e5ecf1;
-  --agenda-card-shadow: 0 2px 6px rgb(25 48 67 / 4%);
-  --agenda-hover-shadow: 0 5px 14px rgb(25 48 67 / 8%);
+  --agenda-orbit: var(--global-theme-color);
+  --agenda-orbit-track: var(--global-divider-color);
+  --agenda-status-bg: #f0f0f0;
+  --agenda-card-shadow: 0 2px 6px rgb(0 0 0 / 4%);
+  --agenda-hover-shadow: 0 5px 14px rgb(0 0 0 / 8%);
   width: min(970px, calc(100% - 30px));
   max-width: none;
   margin: 0 auto;

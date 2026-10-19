@@ -3,7 +3,7 @@
 Source for my personal academic homepage, live at **[yichaocai.com](https://yichaocai.com)**.
 
 This website is based on the [**al-folio**](https://github.com/alshedivat/al-folio) Jekyll theme,
-with a full-site visual adaptation of [Pavlo Bazilinskyy’s website](https://github.com/bazilinskyy/bazilinskyy.github.io).
+with layout and dark-theme styling adapted from [Pavlo Bazilinskyy’s website](https://github.com/bazilinskyy/bazilinskyy.github.io) and a light palette inspired by [Allan Lab](https://www.allanlab.org/).
 All content (bio, news, publications, blog, teaching & service) is configured through `_config.yml`,
 `_pages/`, `_data/`, `_bibliography/papers.bib`, `_news/`, and `_posts/`.
 
@@ -74,7 +74,7 @@ released under the [MIT License](LICENSE). Site content © Yichao Cai.
 
 ## Theme, navigation, and publications
 
-The shared design follows [Pavlo Bazilinskyy’s theme](https://github.com/bazilinskyy/bazilinskyy.github.io): a fixed full-width navigation bar, a 1,000px content frame, Source Sans Pro at 16px, a two-column homepage, and light/dark publication panels. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The shared layout and dark theme follow [Pavlo Bazilinskyy’s theme](https://github.com/bazilinskyy/bazilinskyy.github.io): a fixed full-width navigation bar, a 1,000px content frame, Source Sans Pro at 16px, a two-column homepage, and publication panels. The light palette takes its neutral surfaces and blue accents from [Allan Lab](https://www.allanlab.org/). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 - Biography and research: _pages/about.md and _pages/about_zh.md. The research-section marker separates the biography and research text.
 - Teaching and service: _includes/home/. These records appear on the homepage and dedicated bilingual pages; old homepage anchors remain valid.

@@ -1,0 +1,157 @@
+<div id="light-background-options">
+  <div class="viz-row" role="group" aria-label="Light background options">
+    <button type="button" class="btn" data-palette="current" aria-pressed="false">Current <code>#E8EDF1</code></button>
+    <button type="button" class="btn" data-palette="pearl" aria-pressed="true">Soft pearl <code>#F4F5F4</code></button>
+    <button type="button" class="btn" data-palette="paper" aria-pressed="false">Warm paper <code>#F5F3EE</code></button>
+    <button type="button" class="btn" data-palette="mist" aria-pressed="false">Cool mist <code>#F1F4F6</code></button>
+    <button type="button" class="btn" data-palette="stone" aria-pressed="false">Pale stone <code>#EEEDE9</code></button>
+  </div>
+  <div class="palette-swatches" aria-label="Color comparison">
+    <div>
+      <div style="background: #e8edf1" class="swatch"></div>
+      <span>Current</span>
+    </div>
+    <div>
+      <div style="background: #f4f5f4" class="swatch"></div>
+      <span>Soft pearl</span>
+    </div>
+    <div>
+      <div style="background: #f5f3ee" class="swatch"></div>
+      <span>Warm paper</span>
+    </div>
+    <div>
+      <div style="background: #f1f4f6" class="swatch"></div>
+      <span>Cool mist</span>
+    </div>
+    <div>
+      <div style="background: #eeede9" class="swatch"></div>
+      <span>Pale stone</span>
+    </div>
+  </div>
+  <div class="site-preview" aria-label="Academic service in light mode">
+    <div class="site-header"><span>Yichao Cai</span><span>Service</span></div>
+    <div class="site-content">
+      <h2>Academic Service</h2>
+      <p>Conference Reviewer:</p>
+      <ul>
+        <li>AAAI Conference on Artificial Intelligence (AAAI) 2027</li>
+        <li>International Conference on Machine Learning (ICML) 2026, <em>Silver Reviewer Award</em></li>
+      </ul>
+      <p class="site-journal">Journal Reviewer: Transactions on Machine Learning Research (TMLR)</p>
+    </div>
+    <div class="site-footer">Academic service</div>
+  </div>
+  <p class="text-small" aria-live="polite" data-detail>Soft pearl — a nearly neutral off-white with a faint gray tint. Recommended.</p>
+</div>
+<style>
+  #light-background-options .palette-swatches {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+  }
+  #light-background-options .palette-swatches > div {
+    flex: 1 1 100px;
+    color: var(--foreground);
+  }
+  #light-background-options .swatch {
+    height: 64px;
+    margin-bottom: 6px;
+  }
+  #light-background-options .site-preview {
+    --proposal-bg: #f4f5f4;
+    --proposal-panel: #eceeed;
+    --proposal-divider: #d6ddda;
+    color-scheme: light;
+    background: var(--proposal-bg);
+    color: #14171a;
+    font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+    margin: 16px 0 12px;
+  }
+  #light-background-options .site-header {
+    background: #14171a;
+    color: #f5f8fa;
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  #light-background-options .site-content {
+    padding: 22px;
+  }
+  #light-background-options .site-content h2 {
+    color: #14171a;
+    font-weight: 400;
+    margin: 0 0 20px;
+  }
+  #light-background-options .site-content p {
+    margin: 0 0 12px;
+  }
+  #light-background-options .site-content ul {
+    padding-left: 20px;
+    margin: 0 0 18px;
+  }
+  #light-background-options .site-content li {
+    margin: 8px 0;
+  }
+  #light-background-options .site-journal {
+    border-top: 1px solid var(--proposal-divider);
+    padding-top: 16px;
+  }
+  #light-background-options .site-footer {
+    padding: 12px 22px;
+    background: var(--proposal-panel);
+    color: #546e7a;
+  }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById("light-background-options");
+    const preview = root.querySelector(".site-preview");
+    const detail = root.querySelector("[data-detail]");
+    const palettes = {
+      current: { name: "Current", bg: "#E8EDF1", panel: "#DDE4EA", divider: "#B8C8D4", note: "The existing blue-gray background." },
+      pearl: {
+        name: "Soft pearl",
+        bg: "#F4F5F4",
+        panel: "#ECEEED",
+        divider: "#D6DDDA",
+        note: "A nearly neutral off-white with a faint gray tint. Recommended.",
+      },
+      paper: { name: "Warm paper", bg: "#F5F3EE", panel: "#ECE9E2", divider: "#DAD5CB", note: "A gentle warm ivory, with a paper-like feel." },
+      mist: {
+        name: "Cool mist",
+        bg: "#F1F4F6",
+        panel: "#E7EDF1",
+        divider: "#D3DDE4",
+        note: "A lighter, less prominent blue-gray; closest to your existing palette.",
+      },
+      stone: { name: "Pale stone", bg: "#EEEDE9", panel: "#E5E3DD", divider: "#D2CFC7", note: "A muted warm gray if you want less brightness." },
+    };
+    function render(key) {
+      const p = palettes[key] || palettes.pearl;
+      preview.style.setProperty("--proposal-bg", p.bg);
+      preview.style.setProperty("--proposal-panel", p.panel);
+      preview.style.setProperty("--proposal-divider", p.divider);
+      detail.textContent = p.name + " — " + p.note;
+      root.querySelectorAll("[data-palette]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.palette === key)));
+    }
+    root.querySelectorAll("[data-palette]").forEach((button) =>
+      button.addEventListener("click", () => {
+        const key = button.dataset.palette;
+        render(key);
+        if (window.openai?.setWidgetState)
+          window.openai
+            .setWidgetState({ modelContent: { backgroundProposal: palettes[key].name, hex: palettes[key].bg }, privateContent: { key } })
+            .catch(() => {});
+      })
+    );
+    const savedKey = window.openai?.widgetState?.privateContent?.key;
+    render(palettes[savedKey] ? savedKey : "pearl");
+    window.addEventListener("openai:set_globals", (event) => {
+      const key = event.detail?.globals?.widgetState?.privateContent?.key;
+      if (palettes[key]) render(key);
+    });
+  })();
+</script>
