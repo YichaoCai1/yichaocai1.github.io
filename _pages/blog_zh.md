@@ -9,6 +9,7 @@ nav: false
 pagination:
   enabled: true
   collection: posts
+  locale: zh
   permalink: /page/:num/
   per_page: 5
   sort_field: date

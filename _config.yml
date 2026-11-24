@@ -234,6 +234,11 @@ plugins:
 # Sitemap settings
 defaults:
   - scope:
+      path: ""
+      type: posts
+    values:
+      locale: [en, zh] # Keep untranslated posts available in both blog indexes.
+  - scope:
       path: "assets"
     values:
       sitemap: false

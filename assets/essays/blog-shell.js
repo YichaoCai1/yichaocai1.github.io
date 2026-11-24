@@ -2,13 +2,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector(".essay-content");
   if (!root || document.body.classList.contains("reading-list-page")) return;
+  const isChinese = document.documentElement.lang.startsWith("zh");
   const existing = root.querySelector("nav.toc");
   const headings = [...root.querySelectorAll("h2, h3")].filter((heading) => !heading.closest("nav"));
   if (!existing && headings.length >= 2) {
     const toc = document.createElement("details");
     toc.className = "essay-toc";
     const summary = document.createElement("summary");
-    summary.textContent = "On this page";
+    summary.textContent = isChinese ? "本页目录" : "On this page";
     const list = document.createElement("ol");
     headings.forEach((heading, index) => {
       // Prefer an existing section id, so previously shared anchors keep working.
@@ -35,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const back = document.createElement("a");
   back.className = "essay-back-link";
-  back.href = "/blog/";
-  back.textContent = "← Back to Blog";
+  back.href = isChinese ? "/zh/blog/" : "/blog/";
+  back.textContent = isChinese ? "← 返回博客" : "← Back to Blog";
   root.append(back);
 });

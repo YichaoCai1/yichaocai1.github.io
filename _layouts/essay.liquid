@@ -11,8 +11,19 @@
         <h1>{{ page.title }}</h1>
         <p class="meta">
           {{ page.author | default: site.first_name | escape }}
-          · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-          {% if page.read_time %} · {{ page.read_time }} min read{% endif %}
+          ·
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
+            {%- if page.lang == 'zh' -%}
+              {{ page.date | date: '%Y年%-m月%-d日' }}
+            {%- else -%}
+              {{ page.date | date: '%B %-d, %Y' }}
+            {%- endif -%}
+          </time>
+          {% if page.location %} · {{ page.location | escape }}{% endif %}
+          {% if page.read_time %}
+            · {{ page.read_time }}
+            {% if page.lang == 'zh' %}分钟阅读{% else %}min read{% endif -%}
+          {%- endif %}
         </p>
         {% include post-topic-tags.liquid %}
       </header>

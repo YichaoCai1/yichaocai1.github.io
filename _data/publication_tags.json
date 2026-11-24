@@ -1,4 +1,10 @@
 {
+  "huang2026contextfact": {
+    "type": "Preprint",
+    "methods": ["Retrieval-augmented generation"],
+    "topics": ["Long-term memory", "Context preservation"],
+    "domains": ["Language models", "Conversational agents"]
+  },
   "cai2026identifiability": {
     "type": "Preprint",
     "methods": ["Masked prediction"],

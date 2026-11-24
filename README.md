@@ -44,6 +44,14 @@ tag/year archives, search, and feed at `/blog/YYYY/your-post-title/`. No redirec
 separate HTML copy is needed. The date controls ordering; future-dated posts are excluded
 from the normal build until their date arrives.
 
+For bilingual posts, keep a separate dated Markdown file for each language, using
+`-zh` at the end of the Chinese filename. Set both `lang` and `locale` to `en` or
+`zh`, give the Chinese post a `/zh/blog/YYYY/your-post-title/` permalink, and set
+`lang_en_url` and `lang_zh_url` on both posts to their matching article URLs.
+The blog indexes filter by `locale` before pagination. Existing posts without an
+explicit locale remain available in both indexes. An optional `location` field
+appears alongside the date in the essay header.
+
 For this site's Kramdown parser, use `$$...$$` for inline math and put the same delimiters
 on separate lines for display equations. Store figures in `assets/img/posts/your-post-title/`
 and use the existing figure include for responsive images and captions:

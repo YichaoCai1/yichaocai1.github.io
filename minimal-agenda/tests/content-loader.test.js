@@ -15,21 +15,23 @@ const loadReal = (changes = {}, requested = []) =>
     },
   });
 
-test("three distinct research stories retain all five papers and five directions", async () => {
+test("three distinct research stories retain all six papers and five directions", async () => {
   const requested = [];
   const agenda = await loadReal({}, requested);
   assert.deepEqual(agenda.strandOrder, ["contrastive", "masked", "predictive"]);
   assert.deepEqual(agenda.strands.contrastive.papers, ["clap", "misalignment", "contrastiveGeometry"]);
   assert.deepEqual(agenda.strands.masked.papers, ["masked"]);
-  assert.deepEqual(agenda.strands.predictive.papers, ["ipta"]);
-  assert.equal(Object.keys(agenda.projects).length, 10);
-  assert.equal(Object.values(agenda.projects).filter((p) => p.url).length, 5);
+  assert.deepEqual(agenda.strands.predictive.papers, ["ipta", "contextfact"]);
+  assert.equal(Object.keys(agenda.projects).length, 11);
+  assert.equal(Object.values(agenda.projects).filter((p) => p.url).length, 6);
   assert.equal(agenda.projects.masked.status, "preprint");
+  assert.equal(agenda.projects.contextfact.status, "preprint");
+  assert.equal(agenda.projects.contextfact.url, "https://arxiv.org/abs/2611.29155");
   assert.equal(agenda.projects.ntp.status, "ongoing");
   assert.equal(agenda.projects.agents.status, "long-term");
   assert.ok(agenda.site.connection);
   assert.ok(requested.every((file) => !file.startsWith("lenses/") && !file.startsWith("global/")));
-  assert.equal(requested.filter((file) => file.startsWith("papers/")).length, 10);
+  assert.equal(requested.filter((file) => file.startsWith("papers/")).length, 11);
 });
 
 test("each story has four distinct explanations and contextual evidence", async () => {
