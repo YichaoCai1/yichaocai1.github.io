@@ -9,7 +9,8 @@ All content (bio, news, publications, blog, teaching & service) is configured th
 
 ## Run locally
 
-Use Ruby 3.4.2, matching the deployment workflow.
+Use Ruby 3.4.x. CI selects the latest available 3.4 patch release to stay compatible
+with GitHub's runner images.
 
 ```bash
 bundle install

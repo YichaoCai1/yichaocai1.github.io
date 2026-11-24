@@ -27,24 +27,37 @@ jobs:
         uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
         with:
           files: ./*.md
+          separator: "\n"
+          safe_output: false # Filenames are passed through an environment variable and quoted below.
 
-      - name: Updated toc on all markdown changed files
+      - name: Update TOCs in changed Markdown files
+        if: steps.changed-files.outputs.any_changed == 'true'
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          GH_TOC_TOKEN: ${{ github.token }}
         run: |
-          curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
-          chmod a+x gh-md-toc
-          for file in ${ALL_CHANGED_FILES}; do
-            # Check if the file is a markdown file
-            if [[ "$file" != *.md ]]; then
+          toc_script=$(mktemp "$RUNNER_TEMP/gh-md-toc.XXXXXX")
+          trap 'rm -f "$toc_script"' EXIT
+          while IFS= read -r file; do
+            if [[ "$file" != *.md || ! -f "$file" ]]; then
               continue
             fi
-            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
-          done
-          rm gh-md-toc
+            # The generator only inserts a TOC between these existing markers.
+            if ! grep -Fxq -- '<!--ts-->' "$file" || ! grep -Fxq -- '<!--te-->' "$file"; then
+              continue
+            fi
+            if [[ ! -s "$toc_script" ]]; then
+              curl --fail --silent --show-error --location --retry 3 \
+                https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc \
+                -o "$toc_script"
+              chmod a+x "$toc_script"
+            fi
+            "$toc_script" --indent 2 --insert --no-backup --hide-footer "$file"
+          done <<< "$ALL_CHANGED_FILES"
 
       - name: Commit changes
         if: steps.changed-files.outputs.any_changed == 'true'
         uses: stefanzweifel/git-auto-commit-action@v5.0.1
         with:
           commit_message: Auto update markdown TOC
+          file_pattern: "*.md"
