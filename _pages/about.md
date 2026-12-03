@@ -22,4 +22,11 @@ I am a final-year PhD student in Computer Science at the [Australian Institute f
 
 <!-- research-section -->
 
-My research asks when learning objectives provably identify latent structure that supports generalization, and when they fail to do so. I approach this question using identifiability theory, latent-variable modeling, population-level objective analysis, and representation geometry. Empirically, I study vision-language and autoregressive models, with growing interests in generative modeling and scientific representation learning. <a class="agenda-link" href="{{ '/research-agenda/' | relative_url }}">(Explore my research agenda &rarr;)</a>
+My research asks when learning objectives provably identify latent structure that supports generalization, and when they fail to do so. My research interests include:
+
+- Identifiability and latent-variable models
+- Contrastive learning and representation geometry
+- Masked and autoregressive representation learning
+- Multimodal alignment and vision-language modeling
+
+See my <a class="agenda-link" href="{{ '/research-agenda/' | relative_url }}">research agenda</a> for an overview of my research questions and ongoing work.

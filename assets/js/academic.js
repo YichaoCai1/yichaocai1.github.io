@@ -37,15 +37,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   window.matchMedia("(min-width: 916px)").addEventListener("change", closeMenu);
 
-  // Size the scroll window to exactly the newest three entries, including wrapped text.
+  // Size the scroll window to exactly the newest four entries, including wrapped text.
   document.querySelectorAll(".news-scroll").forEach((feed) => {
     const sizeNews = () => {
       const items = [...feed.querySelectorAll(".sidebar-news-item")];
-      if (items.length <= 3) {
+      if (items.length <= 4) {
         feed.style.maxHeight = "none";
         return;
       }
-      const height = items[2].getBoundingClientRect().bottom - items[0].getBoundingClientRect().top;
+      const height = items[3].getBoundingClientRect().bottom - items[0].getBoundingClientRect().top;
       const value = height + "px";
       if (feed.style.maxHeight !== value) feed.style.maxHeight = value;
     };
