@@ -1,5 +1,9 @@
 # Website design acknowledgments
 
+## Interactive mathematics
+
+The mode-blindness article uses [KaTeX 0.19.1](https://github.com/KaTeX/KaTeX/tree/v0.19.1), licensed under MIT, for its interactive figure labels. The JavaScript, stylesheet, auto-render extension, and WOFF2 fonts were retained from the supplied research-page draft. The upstream license is included in `assets/vendor/katex/LICENSE`. Article equations use the site's existing MathJax renderer.
+
 ## PDF reader
 
 The on-site PDF reader uses Mozilla's [PDF.js 6.3.289 legacy distribution](https://github.com/mozilla/pdf.js/releases/tag/v6.3.289), licensed under Apache 2.0. Its license and bundled font/resource notices are retained in `assets/vendor/pdfjs/`. Source maps, debugging tools, and the example PDF are omitted. The viewer HTML loads a local site skin and configuration; the PDF.js JavaScript bundles are unchanged.

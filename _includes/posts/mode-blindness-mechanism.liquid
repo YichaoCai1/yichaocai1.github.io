@@ -1,0 +1,73 @@
+<figure class="mode-blindness-widget tex2jax_ignore wide" id="mech-fig">
+  <div class="plate">
+    <p class="figure-instruction">
+      Keep the model’s weight at 0.75, then reveal more tokens. The joint error stays fixed while the prediction loss falls.
+    </p>
+    <div class="slider">
+      <label for="m-slider">Visible tokens $m$</label>
+      <input type="range" id="m-slider" min="0" max="62" step="1" value="2">
+      <output for="m-slider" id="m-out">m = 2</output>
+    </div>
+    <div class="slider">
+      <label for="lam-slider">Model’s mode weight $\lambda$</label>
+      <input type="range" id="lam-slider" min="0.05" max="0.95" step="0.01" value="0.75">
+      <output for="lam-slider" id="lam-out">λ = 0.75 (true w = 0.50)</output>
+    </div>
+    <div class="twin">
+      <div>
+        <p class="panel-title">Which mode produced the visible tokens?</p>
+        <p class="panel-sub">
+          <i class="sw c-ink"></i> data $p$ · <i class="sw c-orange"></i> model $q_\lambda$. Bar heights show the share of contexts on a square-root
+          scale.
+        </p>
+        <div class="chart-wrap">
+          <svg
+            class="chart"
+            id="post-chart"
+            role="img"
+            aria-label="Histogram of posterior mode probabilities under the data and the reweighted model"
+          ></svg>
+        </div>
+      </div>
+      <div>
+        <p class="panel-title">How much error does the loss detect?</p>
+        <p class="panel-sub"><i class="sw c-orange"></i> exact excess risk · dashed: the residual-uncertainty scale from the paper.</p>
+        <div class="chart-wrap" id="dm-wrap">
+          <svg
+            class="chart"
+            id="dm-chart"
+            role="img"
+            aria-label="Masked excess risk on a logarithmic scale as the number of visible tokens grows"
+          ></svg>
+          <div class="tip" id="dm-tip" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="split" aria-live="polite" aria-atomic="true">
+      <p class="split-title" id="split-title"></p>
+      <div class="split-bar" aria-hidden="true"><span class="seen" id="split-seen"></span><span class="absorbed"></span></div>
+      <div class="split-key">
+        <span><i class="sw c-orange"></i> Left for the loss: <b id="split-seen-v"></b></span>
+        <span><i class="sw absorbed"></i> Explained by visible tokens: <b id="split-abs-v"></b></span>
+      </div>
+      <details class="technical-details">
+        <summary>Numerical details</summary>
+        <div class="facts" id="mech-facts"></div>
+        <p>
+          The dashed reference is $\mathrm{kl}(w\Vert\lambda)\,\mathrm{mmse}/[w(1-w)]$. The logarithmic risk plot has a lower display limit of
+          $10^{-40}$.
+        </p>
+      </details>
+    </div>
+    <noscript>
+      <p>
+        This figure needs JavaScript. In the paper’s two-mode mixture, revealing more tokens can make the mode apparent. Masked excess risk then
+        becomes very small even though the model’s mode-weight error remains 0.25.
+      </p>
+    </noscript>
+  </div>
+  <figcaption>
+    Exact calculations in the paper’s synthetic mixture, with 63 tokens, $\theta=0.8$, and true weight $w=1/2$. Revealing context can move nearly all
+    of the mode-weight mismatch into the visible marginal, leaving little for the masked-prediction loss.
+  </figcaption>
+</figure>

@@ -1,0 +1,61 @@
+<figure class="mode-blindness-widget tex2jax_ignore wide hero" id="hero">
+  <div class="plate">
+    <div>
+      <p class="figure-instruction">Choose a loss budget and compare the errors that remain possible under three schedules.</p>
+      <fieldset class="seg" id="sched-picker">
+        <legend>Mask schedule</legend>
+        <label
+          ><input type="radio" name="sched" value="blind" checked><span><i class="sw c-orange"></i>Half visible</span></label
+        >
+        <label
+          ><input type="radio" name="sched" value="s1"><span><i class="sw c-green"></i>+ one visible token</span></label
+        >
+        <label
+          ><input type="radio" name="sched" value="s0"><span><i class="sw c-blue"></i>+ full masks</span></label
+        >
+      </fieldset>
+      <div class="chart-wrap" id="hero-wrap">
+        <svg
+          class="chart"
+          id="hero-chart"
+          role="img"
+          aria-label="Largest mode-weight error compatible with each excess-risk budget, for three mask schedules"
+        ></svg>
+        <div class="tip" id="hero-tip" aria-hidden="true"></div>
+      </div>
+      <div class="slider">
+        <label for="hero-eps">Excess-risk budget</label>
+        <input type="range" id="hero-eps" min="-16" max="0" step="0.02" value="-6">
+        <output for="hero-eps" id="hero-eps-out">ε = 10⁻⁶ nats</output>
+      </div>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <p class="mode-name" id="sched-name">Half visible</p>
+      <p class="mode-sub" id="sched-sub">Every mask leaves 31 of 63 tokens visible.</p>
+      <p class="mode-claim" id="sched-claim"></p>
+      <div class="price">
+        <p class="price-title" id="price-title">Largest mode-weight error within budget</p>
+        <div class="price-row c-orange" data-row="blind">
+          <span class="lab">Half visible</span><span class="bar" aria-hidden="true"></span><span class="val"></span>
+        </div>
+        <div class="price-row c-green" data-row="s1">
+          <span class="lab">+ one visible token</span><span class="bar" aria-hidden="true"></span><span class="val"></span>
+        </div>
+        <div class="price-row c-blue" data-row="s0">
+          <span class="lab">+ full masks</span><span class="bar" aria-hidden="true"></span><span class="val"></span>
+        </div>
+        <p class="price-foot">63 tokens, $\theta=0.8$, $w=1/2$. The interventions use 10% one-visible-token masks or 3% full masks.</p>
+      </div>
+    </div>
+    <noscript>
+      <p>
+        This figure needs JavaScript. With half of the tokens visible, a large mode-weight error can remain compatible with a tiny excess-risk budget.
+        Adding low-visibility masks reduces the largest admissible error.
+      </p>
+    </noscript>
+  </div>
+  <figcaption>
+    The colored curves search only over models that change the mode weights, so they give lower bounds on the full identifiability modulus. The dotted
+    full-mask bound applies to every admissible model under joint masked-block log loss; its line stops when the bound exceeds the plot’s 0.5 limit.
+  </figcaption>
+</figure>

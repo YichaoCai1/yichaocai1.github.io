@@ -3,6 +3,9 @@
   <head>
     {% include head.liquid %}
     <link rel="stylesheet" href="{{ '/assets/essays/blog-theme.css' | relative_url }}">
+    {% for stylesheet in page.extra_stylesheets %}
+      <link rel="stylesheet" href="{{ stylesheet | relative_url }}">
+    {% endfor %}
   </head>
   <body class="essay-page">
     {% include header.liquid %}
@@ -32,5 +35,8 @@
     {% include footer.liquid %}
     {% include scripts.liquid %}
     <script defer src="{{ '/assets/essays/blog-shell.js' | relative_url }}"></script>
+    {% for script in page.extra_scripts %}
+      <script defer src="{{ script | relative_url }}"></script>
+    {% endfor %}
   </body>
 </html>

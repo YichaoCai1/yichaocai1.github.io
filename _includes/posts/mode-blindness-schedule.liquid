@@ -1,0 +1,76 @@
+<figure class="mode-blindness-widget tex2jax_ignore wide" id="sched-fig">
+  <div class="plate">
+    <p class="figure-instruction">
+      Move some masks from half-visible contexts to contexts showing zero, one, or four tokens. Use the schedule-share slider, or point to the chart.
+    </p>
+    <div class="lab-controls">
+      <fieldset class="seg" id="n-picker">
+        <legend>Sequence length</legend>
+        <label><input type="radio" name="nlen" value="63"><span>N = 63</span></label>
+        <label><input type="radio" name="nlen" value="255"><span>N = 255</span></label>
+        <label><input type="radio" name="nlen" value="1023" checked><span>N = 1023</span></label>
+      </fieldset>
+      <span class="lab-status" id="sched-status" aria-live="polite"></span>
+    </div>
+    <div class="legend">
+      <span><i class="sw c-blue"></i>Full masks, $s=0$</span>
+      <span><i class="sw c-green"></i>One visible token, $s=1$</span>
+      <span><i class="sw c-violet"></i>Four visible tokens, $s=4$</span>
+      <span><i class="dots"></i>All-model bound, $s=0$</span>
+      <span><i class="dash"></i>Half visible only</span>
+    </div>
+    <div class="chart-wrap" id="sched-wrap">
+      <svg
+        class="chart"
+        id="sched-chart"
+        role="img"
+        aria-label="Largest mode-weight error within budget against the share of low-visibility masks"
+      ></svg>
+      <div class="tip" id="sched-tip" aria-hidden="true"></div>
+    </div>
+    <div class="slider">
+      <label for="sched-mass">Low-visibility share $\pi$</label>
+      <input type="range" id="sched-mass" min="-5" max="-1" step="0.01" value="-2">
+      <output for="sched-mass" id="sched-mass-out">π = 0.01 (1%)</output>
+    </div>
+    <div class="slider">
+      <label for="sched-eps">Excess-risk budget</label>
+      <input type="range" id="sched-eps" min="-8" max="-1" step="0.05" value="-4">
+      <output for="sched-eps" id="sched-eps-out">ε = 10⁻⁴ nats</output>
+    </div>
+    <ul class="readlist" id="sched-read" aria-live="polite" aria-atomic="true"></ul>
+    <details class="technical-details">
+      <summary>Curvature and predicted optimization time</summary>
+      <p>
+        These are population values within the reweighting family. The local gradient-descent half-time prediction is $\log 2/(\eta H_\mu)$, with
+        learning rate $\eta=0.1$.
+      </p>
+      <div class="table-wrap">
+        <table class="table" id="sched-table">
+          <caption id="sched-caption">
+            At the selected schedule share and loss budget
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Schedule</th>
+              <th scope="col" class="num">Error</th>
+              <th scope="col" class="num">Curvature $H_\mu$</th>
+              <th scope="col" class="num">GD half-time</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+    <noscript>
+      <p>
+        This figure needs JavaScript. In this mixture, assigning some probability to low-visibility masks restores sensitivity to mode weights. Only
+        the full-mask curve has the accompanying distribution-free joint-KL guarantee.
+      </p>
+    </noscript>
+  </div>
+  <figcaption>
+    Exact population values with $\theta=0.8$ and $w=1/2$. The base schedule reveals $(N-1)/2$ tokens. Colored curves measure error within the
+    reweighting family; the dotted curve is the all-model full-mask bound and is omitted wherever it exceeds 0.5.
+  </figcaption>
+</figure>

@@ -1,0 +1,550 @@
+/* Interactive figures only; article typography and navigation use the essay theme. */
+.mode-blindness-widget {
+  --paper: var(--global-bg-color);
+  --panel: var(--global-code-bg-color);
+  --ink: var(--global-text-color);
+  --ink-2: var(--global-text-color-light);
+  --ink-3: var(--global-text-color-light);
+  --rule: var(--global-divider-color);
+  --blue: #176eae;
+  --green: #20734a;
+  --orange: #bd4f16;
+  --violet: #7952b3;
+  --sans: var(--site-font-family);
+  min-width: 0;
+}
+html[data-theme="dark"] .mode-blindness-widget {
+  --blue: #72b4f3;
+  --green: #5cc99b;
+  --orange: #f49b6f;
+  --violet: #b6a0ec;
+}
+.mode-blindness-widget *,
+.mode-blindness-widget *::before,
+.mode-blindness-widget *::after {
+  box-sizing: border-box;
+}
+.mode-blindness-widget .plate {
+  padding: clamp(12px, 2.5vw, 24px);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.mode-blindness-widget .figure-instruction {
+  font-size: 0.95rem;
+  margin: 0 0 16px;
+}
+.mode-blindness-widget .ui {
+  font-family: var(--sans);
+}
+.mode-blindness-widget .sw {
+  display: inline-block;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 2px;
+  flex: none;
+}
+.mode-blindness-widget .c-blue {
+  color: var(--blue);
+}
+.mode-blindness-widget .c-green {
+  color: var(--green);
+}
+.mode-blindness-widget .c-orange {
+  color: var(--orange);
+}
+.mode-blindness-widget .c-violet {
+  color: var(--violet);
+}
+.mode-blindness-widget .c-ink {
+  color: var(--ink-3);
+}
+.mode-blindness-widget .sw {
+  background: currentColor;
+}
+.mode-blindness-widget :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.mode-blindness-widget .seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.mode-blindness-widget .seg legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mode-blindness-widget .seg label {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+.mode-blindness-widget .seg input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mode-blindness-widget .seg span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 500 0.85rem/1.3 var(--sans);
+  padding: 0.6rem 0.7rem;
+  border-radius: 2px;
+  color: var(--ink-2);
+}
+.mode-blindness-widget .seg input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mode-blindness-widget .seg input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.mode-blindness-widget.hero .plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.mode-blindness-widget .readout .mode-name {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+.mode-blindness-widget .readout .mode-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.mode-blindness-widget .readout .mode-claim {
+  margin: 14px 0;
+  font-size: 0.95rem;
+}
+.mode-blindness-widget .price {
+  font: 0.85rem/1.5 var(--sans);
+}
+.mode-blindness-widget .price-title {
+  color: var(--ink-2);
+  margin: 0 0 8px;
+}
+.mode-blindness-widget .price-row {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr) 3.6rem;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.mode-blindness-widget .price-row .bar {
+  height: 9px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+}
+.mode-blindness-widget .price-row .val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.mode-blindness-widget .price-row .lab {
+  color: var(--ink);
+}
+.mode-blindness-widget .price-row.dim {
+  opacity: 0.65;
+}
+.mode-blindness-widget .price-foot {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.mode-blindness-widget .katex {
+  font-size: 1.05em;
+}
+.mode-blindness-widget .katex-display {
+  margin: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+}
+.mode-blindness-widget .chart-wrap {
+  position: relative;
+  margin-top: 16px;
+  min-width: 0;
+}
+.mode-blindness-widget .chart {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.mode-blindness-widget .chart text {
+  font-family: var(--sans);
+}
+.mode-blindness-widget .chart .tick {
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+.mode-blindness-widget .chart .axis-title {
+  font-size: 12.5px;
+  fill: var(--ink-2);
+}
+.mode-blindness-widget .chart .gridline {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.mode-blindness-widget .chart .axis {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+.mode-blindness-widget .chart .curve {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mode-blindness-widget .chart .curve.faint {
+  opacity: 0.35;
+  stroke-width: 1.8;
+}
+.mode-blindness-widget .chart .c-blue {
+  stroke: var(--blue);
+}
+.mode-blindness-widget .chart .c-green {
+  stroke: var(--green);
+}
+.mode-blindness-widget .chart .c-orange {
+  stroke: var(--orange);
+}
+.mode-blindness-widget .chart .c-violet {
+  stroke: var(--violet);
+}
+.mode-blindness-widget .chart .c-ink {
+  stroke: var(--ink-3);
+}
+.mode-blindness-widget .chart .ceiling {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-dasharray: 0.5 6;
+  stroke-linecap: round;
+}
+.mode-blindness-widget .chart .dashed {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.mode-blindness-widget .chart .label {
+  font-size: 12.5px;
+  fill: var(--ink);
+}
+.mode-blindness-widget .chart .label.muted {
+  fill: var(--ink-2);
+}
+.mode-blindness-widget .chart .cross {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+.mode-blindness-widget .chart .dot {
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+.mode-blindness-widget .chart .dot.c-blue {
+  fill: var(--blue);
+}
+.mode-blindness-widget .chart .dot.c-green {
+  fill: var(--green);
+}
+.mode-blindness-widget .chart .dot.c-orange {
+  fill: var(--orange);
+}
+.mode-blindness-widget .chart .dot.c-violet {
+  fill: var(--violet);
+}
+.mode-blindness-widget .chart .dot.c-ink {
+  fill: var(--ink);
+}
+.mode-blindness-widget .chart .hit {
+  fill: transparent;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.mode-blindness-widget .chart .hbar-p {
+  fill: var(--ink-3);
+  opacity: 0.55;
+}
+.mode-blindness-widget .chart .hbar-q {
+  fill: var(--orange);
+  opacity: 0.9;
+}
+.mode-blindness-widget .tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 8px 10px;
+  font: 0.8rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+.mode-blindness-widget .tip.on {
+  opacity: 1;
+}
+.mode-blindness-widget .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 16px;
+  font: 0.85rem/1.5 var(--sans);
+}
+.mode-blindness-widget .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-blindness-widget .legend .dots {
+  width: 1.2rem;
+  height: 0;
+  border-top: 2.5px dotted var(--ink);
+}
+.mode-blindness-widget .legend .dash {
+  width: 1.2rem;
+  height: 0;
+  border-top: 2px dashed var(--orange);
+}
+.mode-blindness-widget .slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-family: var(--sans);
+}
+.mode-blindness-widget .slider label {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  min-width: 9rem;
+  margin: 0;
+}
+.mode-blindness-widget .slider input[type="range"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.mode-blindness-widget .slider output {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 8.5rem;
+  color: var(--ink);
+}
+.mode-blindness-widget .lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.mode-blindness-widget .lab-status {
+  font: 0.85rem/1.5 var(--sans);
+  color: var(--ink-2);
+}
+.mode-blindness-widget .twin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 28px;
+  margin-top: 20px;
+}
+.mode-blindness-widget .panel-title {
+  margin: 0;
+  font: 500 0.9rem/1.4 var(--sans);
+}
+.mode-blindness-widget .panel-sub {
+  margin: 4px 0 0;
+  font: 0.8rem/1.4 var(--sans);
+  color: var(--ink-2);
+}
+.mode-blindness-widget .split {
+  margin-top: 20px;
+  font-family: var(--sans);
+}
+.mode-blindness-widget .split-title {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+.mode-blindness-widget .split-bar {
+  display: flex;
+  height: 18px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--ink-3);
+}
+.mode-blindness-widget .split-bar .seen {
+  background: var(--orange);
+}
+.mode-blindness-widget .split-bar .absorbed {
+  flex: 1;
+  background: color-mix(in srgb, var(--ink-3) 45%, var(--panel));
+}
+.mode-blindness-widget .split-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.mode-blindness-widget .split-key b {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mode-blindness-widget .split-key .sw.absorbed {
+  background: color-mix(in srgb, var(--ink-3) 45%, var(--panel));
+  border: 1px solid var(--ink-3);
+}
+.mode-blindness-widget .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 12px;
+  font: 0.9rem/1.5 var(--sans);
+  color: var(--ink-2);
+}
+.mode-blindness-widget .facts b {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mode-blindness-widget .table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.85rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.mode-blindness-widget .table caption {
+  text-align: left;
+  color: var(--ink-2);
+  padding-bottom: 8px;
+}
+.mode-blindness-widget .table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: bottom;
+}
+.mode-blindness-widget .table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.mode-blindness-widget .table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.mode-blindness-widget .table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+.mode-blindness-widget .lab-bottom {
+  margin-top: 16px;
+}
+.mode-blindness-widget .readlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+.mode-blindness-widget .readlist li {
+  display: grid;
+  grid-template-columns: 0.72rem 1fr;
+  gap: 10px;
+  padding: 6px 0;
+}
+.mode-blindness-widget .readlist li .sw {
+  margin-top: 0.42em;
+}
+.mode-blindness-widget .technical-details,
+.essay-content .mode-blindness-detail {
+  margin: 24px 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  padding: 12px 0;
+}
+.mode-blindness-widget .technical-details summary,
+.essay-content .mode-blindness-detail summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--global-theme-color);
+}
+.mode-blindness-widget .technical-details[open] summary,
+.essay-content .mode-blindness-detail[open] summary {
+  margin-bottom: 16px;
+}
+.essay-content .mode-blindness-detail > :last-child {
+  margin-bottom: 0;
+}
+.essay-content .mode-blindness-detail table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+@media (max-width: 860px) {
+  .mode-blindness-widget.hero .plate,
+  .mode-blindness-widget .twin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .mode-blindness-widget .seg {
+    display: flex;
+  }
+  .mode-blindness-widget .seg label {
+    flex: 1 1 auto;
+  }
+  .mode-blindness-widget .seg span {
+    justify-content: center;
+    padding: 8px 5px;
+    font-size: 0.8rem;
+  }
+  .mode-blindness-widget .price-row {
+    grid-template-columns: 7.4rem minmax(0, 1fr) 3.4rem;
+  }
+  .mode-blindness-widget .split-key {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mode-blindness-widget .slider {
+    gap: 6px;
+  }
+  .mode-blindness-widget .slider label {
+    flex-basis: 100%;
+  }
+  .mode-blindness-widget .slider input[type="range"] {
+    flex-basis: 9rem;
+  }
+  .mode-blindness-widget .slider output {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-blindness-widget * {
+    transition: none !important;
+  }
+}

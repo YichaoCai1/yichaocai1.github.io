@@ -9,7 +9,7 @@ lang_zh_url: /zh/
 
 profile:
   align: right
-  image: prof_pic.png
+  image: profile.png
   image_circular: true
 
 research: true # renders selected papers with the shared publication item
